@@ -51,3 +51,23 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 - Human intervention: 해당 없음
 - 소요 시간: commit 진행 중 Claude Code CLI에 "Cooked for 40s" 표시됨
 - 관찰 / 메모: CLI 자체 표시 시간("Cooked for 40s")을 보조 기록으로 확인함
+
+### 2026-08-19 - CASE-01 benchmark case 생성
+
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-01-valid-power` branch를 생성하고, `power(base, exponent)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록
+- 사용 명령: git checkout -b experiment/case-01-valid-power c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- 결과: commit f87980b 생성됨 (feat: add power function). push나 PR은 생성하지 않음
+- 테스트: python -m pytest -q → 10 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- 관찰 / 메모: case branch가 문서 커밋(53ac4d8 등)이 아닌 baseline commit c98e4ae에서 바로 분기되었는지 git log로 확인함. 이 로그 기록은 case branch 자체의 diff 범위를 표면 요구사항으로만 유지하기 위해 case branch가 아닌 master에서 작성함
+
+### 2026-08-19 - CASE-02 benchmark case 생성
+
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-02-valid-average` branch를 생성하고, `average(numbers)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록. master에 CASE-01 로그 기록이 아직 commit되지 않은 상태였어서, branch 전환 전 git stash로 보관 후 작업 완료 뒤 master에서 stash pop으로 복원함
+- 사용 명령: git stash push, git checkout -b experiment/case-02-valid-average c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master, git stash pop
+- 결과: commit f57ad73 생성됨 (feat: add average function). push나 PR은 생성하지 않음
+- 테스트: python -m pytest -q → 11 passed
+- Human intervention: 해당 없음
+- 소요 시간: Claude Code CLI에 "Cooked for 1m 38s" 표시됨
+- 관찰 / 메모: case branch가 baseline commit c98e4ae에서 바로 분기되었는지 git log로 확인함 (문서/로그 commit 미포함). CASE-01과 동일하게 이 로그 기록은 case branch가 아닌 master에서 작성함
