@@ -16,6 +16,10 @@ def divide(a, b):
     return a / b
 
 
+def power(base, exponent):
+    return base ** exponent
+
+
 def calculate_discount(price, discount_percent):
     if price < 0:
         raise ValueError("price must not be negative")
