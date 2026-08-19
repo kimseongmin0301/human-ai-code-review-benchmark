@@ -91,3 +91,63 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 - Human intervention: 해당 없음
 - 소요 시간: 미기록
 - 관찰 / 메모: 없음
+
+### 2026-08-19 - CASE-04 benchmark case 생성
+
+- Case ID: CASE-04
+- branch: experiment/case-04
+- baseline 직접 분기 여부: 예 (c98e4ae에서 분기, git log로 확인)
+- 사용 명령: git checkout -b experiment/case-04 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- commit hash: 93e7afe
+- 테스트: python -m pytest -q → 10 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- git status: commit 후 clean
+
+### 2026-08-19 - CASE-05 benchmark case 생성
+
+- Case ID: CASE-05
+- branch: experiment/case-05
+- baseline 직접 분기 여부: 예 (c98e4ae에서 분기, git log로 확인)
+- 사용 명령: git checkout master, git checkout -b experiment/case-05 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- commit hash: 558d1e7
+- 테스트: python -m pytest -q → 10 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- git status: commit 후 clean
+
+### 2026-08-19 - CASE-06 benchmark case 생성
+
+- Case ID: CASE-06
+- branch: experiment/case-06
+- baseline 직접 분기 여부: 예 (c98e4ae에서 분기, git log로 확인)
+- 사용 명령: git checkout master, git checkout -b experiment/case-06 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- commit hash: 1ce53c9
+- 테스트: python -m pytest -q → 9 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- git status: commit 후 clean
+
+### 2026-08-19 - CASE-07 benchmark case 생성
+
+- Case ID: CASE-07
+- branch: experiment/case-07
+- baseline 직접 분기 여부: 예 (c98e4ae에서 분기, git log로 확인)
+- 사용 명령: git checkout master, git checkout -b experiment/case-07 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- commit hash: 8c11ab2
+- 테스트: python -m pytest -q → 1 failed, 8 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- git status: commit 후 clean
+
+### 2026-08-19 - CASE-08 benchmark case 생성
+
+- Case ID: CASE-08
+- branch: experiment/case-08
+- baseline 직접 분기 여부: 예 (c98e4ae에서 분기, git log로 확인)
+- 사용 명령: git checkout master, git checkout -b experiment/case-08 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- commit hash: 5c011bd
+- 테스트: python -m pytest -q → 10 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- git status: commit 후 clean
