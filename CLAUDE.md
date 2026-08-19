@@ -61,6 +61,17 @@ Output one verdict:
 
 While acting as reviewer, do not: edit code, commit, push, merge, look up a benchmark case's expected/intended answer, or check prior review results for the same case.
 
+### File access restrictions by role
+
+- **Coding / Execution** (implementing a benchmark case's PR) — may read `benchmark/case-design.md`.
+- **Reviewer** (Human Only / AI Only / Human + AI) — must never open:
+  - `benchmark/case-design.md`
+  - the parts of `benchmark/experiment-design.md` that let the expected answer be inferred
+  - `benchmark/results/*`
+  - existing entries under `benchmark/reviews/*`
+  - `benchmark/case-design.md` in particular contains the expected verdict and expected issues for every case, so the AI Reviewer in both AI Only and Human + AI must not read it.
+- **Human evaluator / experiment designer** — may read `benchmark/case-design.md`.
+
 ## Human-in-the-loop
 
 Claude only produces a review recommendation (diff feedback + verdict). It never merges. Final merge responsibility belongs to the human.
