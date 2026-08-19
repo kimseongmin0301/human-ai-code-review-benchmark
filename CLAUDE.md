@@ -63,14 +63,19 @@ While acting as reviewer, do not: edit code, commit, push, merge, look up a benc
 
 ### File access restrictions by role
 
-- **Coding / Execution** (implementing a benchmark case's PR) — may read `benchmark/case-design.md`.
-- **Reviewer** (Human Only / AI Only / Human + AI) — must never open:
-  - `benchmark/case-design.md`
-  - the parts of `benchmark/experiment-design.md` that let the expected answer be inferred
-  - `benchmark/results/*`
-  - existing entries under `benchmark/reviews/*`
-  - `benchmark/case-design.md` in particular contains the expected verdict and expected issues for every case, so the AI Reviewer in both AI Only and Human + AI must not read it.
-- **Human evaluator / experiment designer** — may read `benchmark/case-design.md`.
+- **Coding / Execution** (implementing a benchmark case's PR):
+  - may read `benchmark/tasks/*`
+  - may read `benchmark/build/*`
+  - may read `benchmark/case-design.md`
+- **Reviewer** (Human Only / AI Only / Human + AI):
+  - may read `benchmark/tasks/*` (the surface requirement, same as what the PR author received)
+  - must never open `benchmark/build/*`
+  - must never open `benchmark/case-design.md`
+  - must never open `benchmark/results/*`
+  - must never open existing entries under `benchmark/reviews/*`
+  - the parts of `benchmark/experiment-design.md` that let the expected answer be inferred are also off-limits
+  - `benchmark/case-design.md` and `benchmark/build/*` in particular contain (or are written to reproduce) the expected verdict and expected issues for every case, so the AI Reviewer in both AI Only and Human + AI must not read them.
+- **Human evaluator / experiment designer** — may read everything under `benchmark/`, including `benchmark/case-design.md` and `benchmark/build/*`.
 
 ## Benchmark branch naming
 
