@@ -11,16 +11,19 @@ The current codebase is an intentionally small, correct, fully-passing Python ba
 ## Commands
 
 Install dependencies:
+
 ```
 pip install -r requirements.txt
 ```
 
 Run the full test suite:
+
 ```
 python -m pytest -q
 ```
 
 Run a single test file or test:
+
 ```
 python -m pytest tests/test_calculator.py -q
 python -m pytest tests/test_calculator.py::test_divide_by_zero_raises -q
@@ -43,6 +46,7 @@ python -m pytest tests/test_calculator.py::test_divide_by_zero_raises -q
 `python -m pytest -q` passing is **not** an approval signal by itself — a passing test suite says nothing about whether the diff's logic or design is correct. Always review the actual diff and code meaning alongside the test results.
 
 For every review:
+
 - Check the actual diff.
 - Check the relevant source code (not just the changed lines).
 - Check the relevant tests.
@@ -50,6 +54,7 @@ For every review:
 - Distinguish clear logic errors from subjective design-judgment calls.
 
 Output one verdict:
+
 - `APPROVE` — safe to merge as-is.
 - `REQUEST_CHANGES` — has a concrete defect that should be fixed first.
 - `HUMAN_REVIEW` — ambiguous or a judgment call a human should decide.
@@ -62,4 +67,43 @@ Claude only produces a review recommendation (diff feedback + verdict). It never
 
 ## Research log
 
-Record commands and CLI behavior actually observed while using Claude Code CLI in `docs/claude-code-cli.md`. Log only what was actually used/observed — do not record guessed or assumed capabilities.
+Claude Code CLI를 사용하는 동안 실제로 관찰하거나 수행한 내용을
+`docs/claude-code-cli.md`에 지속적으로 기록한다.
+
+기록 언어:
+
+- 모든 기록은 한글로 작성한다.
+- CLI 명령어, 파일명, 옵션명 등 고유 명칭은 원문 그대로 유지한다.
+
+기록 대상:
+
+- 실제로 사용한 Claude Code CLI 명령
+- 실행한 작업과 결과
+- 권한 승인 또는 Human intervention이 발생한 경우
+- 테스트 실행 결과
+- Git 관련 작업
+- CLI에서 표시된 실행 시간 또는 처리 시간
+- 오류와 해결 과정
+- MCP 기반 사용과 비교했을 때 실제로 체감한 차이
+- 새롭게 확인한 Claude Code CLI 동작
+
+기록 원칙:
+
+- 실제로 사용하거나 관찰한 내용만 기록한다.
+- 추측하거나 사용하지 않은 기능은 기록하지 않는다.
+- 같은 내용을 반복해서 기록하지 않는다.
+- 중요한 작업이 끝날 때마다 기존 문서에 이어서 추가한다.
+- benchmark 정답이나 intentional issue는 기록하지 않는다.
+- Reviewer의 독립성을 해칠 수 있는 review 결과는 일반 CLI 로그에 기록하지 않는다.
+
+각 기록은 가능하면 다음 형식을 사용한다.
+
+### YYYY-MM-DD - 작업명
+
+- 수행 내용:
+- 사용 명령:
+- 결과:
+- 테스트:
+- Human intervention:
+- 소요 시간:
+- 관찰 / 메모:
