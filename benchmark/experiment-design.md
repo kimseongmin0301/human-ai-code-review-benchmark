@@ -18,6 +18,7 @@ Baseline commit: `c98e4ae` (chore: initialize human-ai code review benchmark)
 - AI review 결과를 미리 보지 않음
 - 실제 diff, 관련 코드, 테스트 확인 가능
 - 최종 verdict와 발견 issue를 기록
+- ChatGPT, Claude, Copilot 등 어떤 AI assistant도 사용하지 않음
 
 ## B. AI Only
 

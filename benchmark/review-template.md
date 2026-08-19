@@ -8,6 +8,7 @@
 - Duration:
 - Test runs:
 - Human interventions: 2
+- AI assistance used: Yes / No
 
 # Verdict
 
