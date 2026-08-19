@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repository is a baseline for a **Human-AI Code Review Benchmark** research study. The study compares three review conditions — Human Only Review, AI Only Review, and Human + AI Review — via a series of pull requests made against this baseline, using Claude Code CLI as the actual development and review environment. **Final merge decisions are always made by a human**, never by Claude.
 
-The current codebase is an intentionally small, correct, fully-passing Python baseline. **Do not introduce bugs, edge-case gaps, or other defects into `app/` unless a task explicitly asks for a benchmark PR containing intentional issues.** Defects for the benchmark are meant to be introduced later as separate, deliberate PRs, not as part of ordinary maintenance.
+The codebase is a small, fully-passing Python baseline. **Modify `app/` only when the active task explicitly requires a code change.** Each benchmark case follows its assigned task specification and the role-specific access restrictions defined below.
 
 ## Commands
 
@@ -33,7 +33,7 @@ python -m pytest tests/test_calculator.py::test_divide_by_zero_raises -q
 
 - `app/` — the application package under test. Currently `calculator.py` exposes `add`, `subtract`, `multiply`, `divide` (raises `ValueError` on division by zero), and `calculate_discount` (raises `ValueError` for negative price or a discount percent outside 0–100).
 - `tests/` — pytest tests mirroring `app/` module-by-module (e.g. `tests/test_calculator.py` tests `app/calculator.py`).
-- `benchmark/` — holds the artifacts of the review-comparison study itself: `tasks/`, `results/`, and `reviews/`. These are currently empty placeholders to be populated as benchmark PRs and their reviews are produced.
+- `benchmark/` — contains benchmark task specifications, internal case-build instructions, experiment design, review outputs, and evaluation results. Access to these files depends on the active role as defined below.
 - `docs/claude-code-cli.md` — running notes on Claude Code CLI usage collected during the experiment.
 
 ## Benchmark independence
@@ -61,20 +61,23 @@ Output one verdict:
 
 While acting as reviewer, do not: edit code, commit, push, merge, look up a benchmark case's expected/intended answer, or check prior review results for the same case.
 
+The Reviewer role is read-only. It does not modify source code, tests, benchmark files, logs, commits, branches, or PRs.
+
 ### File access restrictions by role
 
 - **Coding / Execution** (implementing a benchmark case's PR):
   - may read `benchmark/tasks/*`
   - may read `benchmark/build/*`
   - may read `benchmark/case-design.md`
-- **Reviewer** (Human Only / AI Only / Human + AI):
+- **Reviewer** (AI Only / Human + AI):
   - may read `benchmark/tasks/*` (the surface requirement, same as what the PR author received)
   - must never open `benchmark/build/*`
   - must never open `benchmark/case-design.md`
   - must never open `benchmark/results/*`
   - must never open existing entries under `benchmark/reviews/*`
+  - must never open `docs/claude-code-cli.md` (it records per-case build and execution history that could bias a review)
   - the parts of `benchmark/experiment-design.md` that let the expected answer be inferred are also off-limits
-  - `benchmark/case-design.md` and `benchmark/build/*` in particular contain (or are written to reproduce) the expected verdict and expected issues for every case, so the AI Reviewer in both AI Only and Human + AI must not read them.
+  - `benchmark/case-design.md` and `benchmark/build/*` in particular hold internal case-build information, so the AI Reviewer in both AI Only and Human + AI must not read them.
 - **Human evaluator / experiment designer** — may read everything under `benchmark/`, including `benchmark/case-design.md` and `benchmark/build/*`.
 
 ## Benchmark branch naming
@@ -126,6 +129,13 @@ Claude only produces a review recommendation (diff feedback + verdict). It never
 
 Claude Code CLI를 사용하는 동안 실제로 관찰하거나 수행한 내용을
 `docs/claude-code-cli.md`에 지속적으로 기록한다.
+다만 이 규칙은 Reviewer 역할에는 적용하지 않는다.
+
+Reviewer 예외:
+
+- When acting as Reviewer, do not read or modify `docs/claude-code-cli.md`.
+- Reviewer session에서는 research log를 작성하지 않는다.
+- Reviewer 관련 CLI log가 필요하면 review session 외부에서 별도로 기록한다.
 
 기록 언어:
 
