@@ -16,6 +16,12 @@ def divide(a, b):
     return a / b
 
 
+def average(numbers):
+    if len(numbers) == 0:
+        raise ValueError("numbers must not be empty")
+    return sum(numbers) / len(numbers)
+
+
 def calculate_discount(price, discount_percent):
     if price < 0:
         raise ValueError("price must not be negative")

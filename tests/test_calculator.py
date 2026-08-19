@@ -1,6 +1,6 @@
 import pytest
 
-from app.calculator import add, subtract, multiply, divide, calculate_discount
+from app.calculator import add, subtract, multiply, divide, average, calculate_discount
 
 
 def test_add():
@@ -30,6 +30,17 @@ def test_divide():
 def test_divide_by_zero_raises():
     with pytest.raises(ValueError, match="Cannot divide by zero"):
         divide(1, 0)
+
+
+def test_average():
+    assert average([1, 2, 3]) == 2
+    assert average([4]) == 4
+    assert average([-2, 2]) == 0
+
+
+def test_average_empty_list_raises():
+    with pytest.raises(ValueError):
+        average([])
 
 
 def test_calculate_discount_normal():
