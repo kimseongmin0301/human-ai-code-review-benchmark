@@ -71,3 +71,13 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 - Human intervention: 해당 없음
 - 소요 시간: Claude Code CLI에 "Cooked for 1m 38s" 표시됨
 - 관찰 / 메모: case branch가 baseline commit c98e4ae에서 바로 분기되었는지 git log로 확인함 (문서/로그 commit 미포함). CASE-01과 동일하게 이 로그 기록은 case branch가 아닌 master에서 작성함
+
+### 2026-08-19 - CASE-03 benchmark case 생성
+
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-03-discount-sign-bug` branch를 생성하고, benchmark/case-design.md의 CASE-03 사양에 따라 코드를 구현한 뒤 commit
+- 사용 명령: git checkout -b experiment/case-03-discount-sign-bug c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- 결과: commit ca1d790 생성됨 (refactor: simplify discount calculation). push나 PR은 생성하지 않음
+- 테스트: python -m pytest -q → 1 failed, 8 passed
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- 관찰 / 메모: case branch가 baseline commit c98e4ae에서 바로 분기되었는지 git log로 확인함 (문서/로그 commit 미포함). 실패한 테스트에 대한 코드 수정은 하지 않음. 이 로그 기록은 case branch가 아닌 master에서 작성함
