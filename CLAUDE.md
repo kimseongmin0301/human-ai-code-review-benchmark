@@ -72,6 +72,47 @@ While acting as reviewer, do not: edit code, commit, push, merge, look up a benc
   - `benchmark/case-design.md` in particular contains the expected verdict and expected issues for every case, so the AI Reviewer in both AI Only and Human + AI must not read it.
 - **Human evaluator / experiment designer** — may read `benchmark/case-design.md`.
 
+## Benchmark branch naming
+
+- benchmark case branch는 반드시 `experiment/case-XX` 형식을 사용
+- branch 이름에 다음 정보를 포함하지 않음:
+  - valid / invalid
+  - bug
+  - regression
+  - hidden
+  - refactor
+  - approve
+  - request-changes
+  - human-review
+  - 실제 결함 유형
+  - expected verdict를 추론할 수 있는 표현
+
+Reviewer는 branch 이름을 정답 근거로 사용하지 않음.
+
+## Benchmark logging safety
+
+`docs/claude-code-cli.md`에는 benchmark case 생성 과정에서 다음 정보만 기록 가능:
+
+- Case ID
+- branch 생성 여부
+- baseline에서 직접 분기되었는지
+- pytest 실행 결과
+- commit hash
+- 사용한 CLI / Git 명령
+- Human intervention count
+- Claude CLI 표시 시간
+- git status
+
+다음 정보는 기록 금지:
+
+- expected verdict
+- intentional bug 여부
+- 실제 결함의 구체적인 원인
+- hidden bug / regression 여부
+- reviewer가 정답을 추론할 수 있는 설명
+
+Coding / Execution 역할에서는 `benchmark/case-design.md`를 읽을 수 있지만, Reviewer 역할에서는 계속 접근 금지합니다.
+
 ## Human-in-the-loop
 
 Claude only produces a review recommendation (diff feedback + verdict). It never merges. Final merge responsibility belongs to the human.

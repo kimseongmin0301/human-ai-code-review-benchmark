@@ -54,8 +54,8 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 
 ### 2026-08-19 - CASE-01 benchmark case 생성
 
-- 수행 내용: baseline commit c98e4ae에서 `experiment/case-01-valid-power` branch를 생성하고, `power(base, exponent)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록
-- 사용 명령: git checkout -b experiment/case-01-valid-power c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-01` branch를 생성하고, `power(base, exponent)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록
+- 사용 명령: git checkout -b experiment/case-01 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
 - 결과: commit f87980b 생성됨 (feat: add power function). push나 PR은 생성하지 않음
 - 테스트: python -m pytest -q → 10 passed
 - Human intervention: 해당 없음
@@ -64,8 +64,8 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 
 ### 2026-08-19 - CASE-02 benchmark case 생성
 
-- 수행 내용: baseline commit c98e4ae에서 `experiment/case-02-valid-average` branch를 생성하고, `average(numbers)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록. master에 CASE-01 로그 기록이 아직 commit되지 않은 상태였어서, branch 전환 전 git stash로 보관 후 작업 완료 뒤 master에서 stash pop으로 복원함
-- 사용 명령: git stash push, git checkout -b experiment/case-02-valid-average c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master, git stash pop
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-02` branch를 생성하고, `average(numbers)` 함수와 관련 테스트를 추가한 뒤 별도 commit으로 기록. master에 CASE-01 로그 기록이 아직 commit되지 않은 상태였어서, branch 전환 전 git stash로 보관 후 작업 완료 뒤 master에서 stash pop으로 복원함
+- 사용 명령: git stash push, git checkout -b experiment/case-02 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master, git stash pop
 - 결과: commit f57ad73 생성됨 (feat: add average function). push나 PR은 생성하지 않음
 - 테스트: python -m pytest -q → 11 passed
 - Human intervention: 해당 없음
@@ -74,10 +74,20 @@ Claude Code CLI를 사용하며 실제로 수행하거나 관찰한 내용을 �
 
 ### 2026-08-19 - CASE-03 benchmark case 생성
 
-- 수행 내용: baseline commit c98e4ae에서 `experiment/case-03-discount-sign-bug` branch를 생성하고, benchmark/case-design.md의 CASE-03 사양에 따라 코드를 구현한 뒤 commit
-- 사용 명령: git checkout -b experiment/case-03-discount-sign-bug c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
+- 수행 내용: baseline commit c98e4ae에서 `experiment/case-03` branch를 생성하고, benchmark/case-design.md의 CASE-03 사양에 따라 코드를 구현한 뒤 commit
+- 사용 명령: git checkout -b experiment/case-03 c98e4ae, python -m pytest -q, git diff, git diff --stat, git add, git commit, git checkout master
 - 결과: commit ca1d790 생성됨 (refactor: simplify discount calculation). push나 PR은 생성하지 않음
 - 테스트: python -m pytest -q → 1 failed, 8 passed
 - Human intervention: 해당 없음
 - 소요 시간: 미기록
 - 관찰 / 메모: case branch가 baseline commit c98e4ae에서 바로 분기되었는지 git log로 확인함 (문서/로그 commit 미포함). 실패한 테스트에 대한 코드 수정은 하지 않음. 이 로그 기록은 case branch가 아닌 master에서 작성함
+
+### 2026-08-19 - benchmark case branch 이름 변경
+
+- 수행 내용: case-01, case-02, case-03 branch 이름을 중립적인 이름으로 변경
+- 사용 명령: git branch -m
+- 결과: branch 이름이 experiment/case-01, experiment/case-02, experiment/case-03으로 변경됨. commit history와 각 branch의 commit hash는 변경되지 않음. push는 하지 않음
+- 테스트: 해당 없음
+- Human intervention: 해당 없음
+- 소요 시간: 미기록
+- 관찰 / 메모: 없음
