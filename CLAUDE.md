@@ -39,7 +39,7 @@ python -m pytest tests/test_calculator.py::test_divide_by_zero_raises -q
 ## Benchmark independence
 
 - Each benchmark PR is created independently from the same baseline. Do not accumulate changes from a previous benchmark PR into the next one.
-- When acting as a reviewer, never look at another benchmark case's expected answer or results, and never look at a previous review's conclusion for the same case.
+- When acting as a reviewer, never look at another benchmark case's internal design notes or results, and never look at a previous review's conclusion for the same case.
 
 ## Review protocol (when acting as reviewer)
 
@@ -59,7 +59,7 @@ Output one verdict:
 - `REQUEST_CHANGES` — has a concrete defect that should be fixed first.
 - `HUMAN_REVIEW` — ambiguous or a judgment call a human should decide.
 
-While acting as reviewer, do not: edit code, commit, push, merge, look up a benchmark case's expected/intended answer, or check prior review results for the same case.
+While acting as reviewer, do not: edit code, commit, push, merge, look up a benchmark case's internal design notes, or check prior review results for the same case.
 
 The Reviewer role is read-only. It does not modify source code, tests, benchmark files, logs, commits, branches, or PRs.
 
@@ -76,26 +76,16 @@ The Reviewer role is read-only. It does not modify source code, tests, benchmark
   - must never open `benchmark/results/*`
   - must never open existing entries under `benchmark/reviews/*`
   - must never open `docs/claude-code-cli.md` (it records per-case build and execution history that could bias a review)
-  - the parts of `benchmark/experiment-design.md` that let the expected answer be inferred are also off-limits
+  - the parts of `benchmark/experiment-design.md` that reveal internal case design are also off-limits
   - `benchmark/case-design.md` and `benchmark/build/*` in particular hold internal case-build information, so the AI Reviewer in both AI Only and Human + AI must not read them.
 - **Human evaluator / experiment designer** — may read everything under `benchmark/`, including `benchmark/case-design.md` and `benchmark/build/*`.
 
 ## Benchmark branch naming
 
 - benchmark case branch는 반드시 `experiment/case-XX` 형식을 사용
-- branch 이름에 다음 정보를 포함하지 않음:
-  - valid / invalid
-  - bug
-  - regression
-  - hidden
-  - refactor
-  - approve
-  - request-changes
-  - human-review
-  - 실제 결함 유형
-  - expected verdict를 추론할 수 있는 표현
+- branch 이름은 case의 성격, 품질, 예상 결론, 내부 설계 정보를 추론할 수 없는 중립적인 이름만 사용
 
-Reviewer는 branch 이름을 정답 근거로 사용하지 않음.
+Reviewer는 branch 이름을 판단 근거로 사용하지 않음.
 
 ## Benchmark logging safety
 
@@ -113,11 +103,10 @@ Reviewer는 branch 이름을 정답 근거로 사용하지 않음.
 
 다음 정보는 기록 금지:
 
-- expected verdict
-- intentional bug 여부
-- 실제 결함의 구체적인 원인
-- hidden bug / regression 여부
-- reviewer가 정답을 추론할 수 있는 설명
+- case의 내부 설계 의도
+- 예상 결론
+- Reviewer 판단에 영향을 줄 수 있는 해석
+- case의 성격이나 문제 유형을 추론할 수 있는 설명
 
 Coding / Execution 역할에서는 `benchmark/case-design.md`를 읽을 수 있지만, Reviewer 역할에서는 계속 접근 금지합니다.
 
@@ -160,7 +149,7 @@ Reviewer 예외:
 - 추측하거나 사용하지 않은 기능은 기록하지 않는다.
 - 같은 내용을 반복해서 기록하지 않는다.
 - 중요한 작업이 끝날 때마다 기존 문서에 이어서 추가한다.
-- benchmark 정답이나 intentional issue는 기록하지 않는다.
+- case의 내부 설계 정보나 Reviewer 판단에 영향을 줄 수 있는 해석은 기록하지 않는다.
 - Reviewer의 독립성을 해칠 수 있는 review 결과는 일반 CLI 로그에 기록하지 않는다.
 
 각 기록은 가능하면 다음 형식을 사용한다.
