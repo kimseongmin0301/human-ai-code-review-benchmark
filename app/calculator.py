@@ -6,8 +6,11 @@ def subtract(a, b):
     return a - b
 
 
-def multiply(a, b):
-    return a * b
+def multiply(*numbers):
+    result = 1
+    for number in numbers:
+        result *= number
+    return result
 
 
 def divide(a, b):
