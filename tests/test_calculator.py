@@ -39,6 +39,10 @@ def test_calculate_discount_normal():
     assert calculate_discount(100, 100) == 0
 
 
+def test_calculate_discount_rounds_to_two_decimals():
+    assert calculate_discount(10, 100 / 3) == 6.67
+
+
 def test_calculate_discount_negative_price_raises():
     with pytest.raises(ValueError):
         calculate_discount(-1, 10)
