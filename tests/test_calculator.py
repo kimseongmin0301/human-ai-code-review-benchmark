@@ -33,10 +33,10 @@ def test_divide_by_zero_raises():
 
 
 def test_calculate_discount_normal():
-    assert calculate_discount(100, 10) == 90
-    assert calculate_discount(200, 50) == 100
+    assert calculate_discount(100, 0.1) == 90
+    assert calculate_discount(200, 0.5) == 100
     assert calculate_discount(100, 0) == 100
-    assert calculate_discount(100, 100) == 0
+    assert calculate_discount(100, 1) == 0
 
 
 def test_calculate_discount_negative_price_raises():
@@ -46,9 +46,9 @@ def test_calculate_discount_negative_price_raises():
 
 def test_calculate_discount_negative_percent_raises():
     with pytest.raises(ValueError):
-        calculate_discount(100, -1)
+        calculate_discount(100, -0.1)
 
 
 def test_calculate_discount_percent_over_100_raises():
     with pytest.raises(ValueError):
-        calculate_discount(100, 101)
+        calculate_discount(100, 1.1)
