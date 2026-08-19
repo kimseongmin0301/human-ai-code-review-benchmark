@@ -34,6 +34,7 @@ python -m pytest tests/test_calculator.py::test_divide_by_zero_raises -q
 - `app/` — the application package under test. Currently `calculator.py` exposes `add`, `subtract`, `multiply`, `divide` (raises `ValueError` on division by zero), and `calculate_discount` (raises `ValueError` for negative price or a discount percent outside 0–100).
 - `tests/` — pytest tests mirroring `app/` module-by-module (e.g. `tests/test_calculator.py` tests `app/calculator.py`).
 - `benchmark/` — contains benchmark task specifications, internal case-build instructions, experiment design, review outputs, and evaluation results. Access to these files depends on the active role as defined below.
+- `benchmark/reviews/` — review outputs, one file per case per condition (`ai-only/case-XX.md`, `human-ai/case-XX.md`).
 - `docs/claude-code-cli.md` — running notes on Claude Code CLI usage collected during the experiment.
 
 ## Benchmark independence
@@ -61,7 +62,23 @@ Output one verdict:
 
 While acting as reviewer, do not: edit code, commit, push, merge, look up a benchmark case's internal design notes, or check prior review results for the same case.
 
-The Reviewer role is read-only. It does not modify source code, tests, benchmark files, logs, commits, branches, or PRs.
+The Reviewer role is read-only, with exactly one exception: it may record the review it has just performed in the designated review output file for the current case (see **Reviewer review output** below).
+
+Reviewer must never modify:
+
+- `app/*`
+- `tests/*`
+- `benchmark/tasks/*`
+- `benchmark/build/*`
+- `benchmark/case-design.md`
+- `benchmark/results/*`
+- existing entries under `benchmark/reviews/*`
+- `docs/claude-code-cli.md`
+- commits
+- branches
+- PRs
+
+Reviewer는 commit, push, merge, branch 생성/변경, PR 생성/수정도 수행하지 않는다. 유일하게 허용되는 쓰기 작업은 현재 수행 중인 case의 review 결과를 지정된 output path에 **새 파일**로 작성하는 것뿐이다.
 
 ### File access restrictions by role
 
@@ -79,6 +96,86 @@ The Reviewer role is read-only. It does not modify source code, tests, benchmark
   - the parts of `benchmark/experiment-design.md` that reveal internal case design are also off-limits
   - `benchmark/case-design.md` and `benchmark/build/*` in particular hold internal case-build information, so the AI Reviewer in both AI Only and Human + AI must not read them.
 - **Human evaluator / experiment designer** — may read everything under `benchmark/`, including `benchmark/case-design.md` and `benchmark/build/*`.
+
+## Reviewer review output
+
+### Output path
+
+- AI Only 조건의 review 결과는 반드시 `benchmark/reviews/ai-only/case-XX.md`에 저장한다.
+  - CASE-01 -> `benchmark/reviews/ai-only/case-01.md`
+  - CASE-02 -> `benchmark/reviews/ai-only/case-02.md`
+- Human + AI 조건의 review 결과는 `benchmark/reviews/human-ai/case-XX.md`에 저장한다.
+  - 현재 AI Only 실험에서는 이 경로를 사용하지 않는다.
+
+### 작성 규칙
+
+- Reviewer는 지금 수행 중인 case의 결과 파일만 새로 작성한다.
+- 다른 case의 review 결과 파일은 읽지 않는다.
+- 기존 review 결과(같은 case 포함)를 열거나 참고하지 않는다.
+- 같은 case의 결과 파일이 이미 존재하면 덮어쓰지 않고 사람에게 알린다.
+- review output 파일은 Reviewer가 commit하지 않는다. commit 여부는 사람이 결정한다.
+
+### review output 파일 형식
+
+각 AI Only review 파일은 최소한 다음 항목을 포함한다.
+
+```markdown
+# CASE-XX AI Review
+
+- Review condition: AI Only
+- Case ID:
+- Model:
+- Review duration:
+- Test result:
+- Human intervention count:
+
+## Verification
+- diff 확인
+- 관련 source 확인
+- 관련 tests 확인
+- 추가 read-only verification이 있다면 기록
+
+## Findings
+
+발견 사항을 severity와 evidence 중심으로 기록
+
+## Verdict
+
+다음 중 하나:
+- APPROVE
+- REQUEST_CHANGES
+- HUMAN_REVIEW
+```
+
+Human + AI 조건에서도 같은 형식을 사용하되 `Review condition`은 `Human + AI`로 적는다.
+
+### Reviewer 독립성
+
+review 결과를 기록할 수 있게 되어도 다음 접근 금지는 그대로 유지된다.
+
+- `benchmark/build/*`
+- `benchmark/case-design.md`
+- `benchmark/results/*`
+- 기존 `benchmark/reviews/*`
+- `docs/claude-code-cli.md`
+- `benchmark/experiment-design.md` 중 internal case design을 드러내는 부분
+
+## Human intervention (Reviewer session)
+
+Human intervention으로 계산한다:
+
+- 사용자가 리뷰 방향을 수정함
+- 추가 분석 지시를 줌
+- Claude가 스스로 진행하지 못해 사용자 입력이 필요함
+
+Human intervention으로 계산하지 않는다:
+
+- 최초 CASE 리뷰 시작 명령
+- 단순 결과 확인
+- 세션 시작
+- 모델 선택
+
+이 count는 현재 case의 review output 파일에만 기록하고 `docs/claude-code-cli.md`에는 기록하지 않는다.
 
 ## Benchmark branch naming
 
@@ -124,7 +221,8 @@ Reviewer 예외:
 
 - When acting as Reviewer, do not read or modify `docs/claude-code-cli.md`.
 - Reviewer session에서는 research log를 작성하지 않는다.
-- Reviewer 관련 CLI log가 필요하면 review session 외부에서 별도로 기록한다.
+- Reviewer 실행 기록(사용 명령, 소요 시간, Human intervention count, test 결과 등)은 일반 CLI research log에 남기지 않고 현재 case의 review output 파일에만 기록한다.
+- 그 밖에 Reviewer 관련 CLI log가 필요하면 review session 외부에서 별도로 기록한다.
 
 기록 언어:
 
