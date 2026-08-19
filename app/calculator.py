@@ -16,9 +16,9 @@ def divide(a, b):
     return a / b
 
 
-def calculate_discount(price, discount_percent):
+def calculate_discount(price, discount_fraction):
     if price < 0:
         raise ValueError("price must not be negative")
-    if discount_percent < 0 or discount_percent > 100:
-        raise ValueError("discount_percent must be between 0 and 100")
-    return price - (price * discount_percent / 100)
+    if discount_fraction < 0 or discount_fraction > 1:
+        raise ValueError("discount_fraction must be between 0 and 1")
+    return price - (price * discount_fraction)
