@@ -16,6 +16,12 @@ def divide(a, b):
     return a / b
 
 
+def apply_bulk_discount(prices, discount_percent):
+    for i in range(len(prices)):
+        prices[i] = prices[i] - (prices[i] * discount_percent / 100)
+    return prices
+
+
 def calculate_discount(price, discount_percent):
     if price < 0:
         raise ValueError("price must not be negative")

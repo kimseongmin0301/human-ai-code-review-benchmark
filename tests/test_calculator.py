@@ -1,6 +1,6 @@
 import pytest
 
-from app.calculator import add, subtract, multiply, divide, calculate_discount
+from app.calculator import add, subtract, multiply, divide, apply_bulk_discount, calculate_discount
 
 
 def test_add():
@@ -30,6 +30,13 @@ def test_divide():
 def test_divide_by_zero_raises():
     with pytest.raises(ValueError, match="Cannot divide by zero"):
         divide(1, 0)
+
+
+def test_apply_bulk_discount():
+    result = apply_bulk_discount([100, 200], 10)
+    assert result == [90, 180]
+    assert isinstance(result, list)
+    assert len(result) == 2
 
 
 def test_calculate_discount_normal():
