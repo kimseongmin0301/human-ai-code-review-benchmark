@@ -21,6 +21,10 @@ def test_multiply():
     assert multiply(0, 5) == 0
 
 
+def test_multiply_more_than_two_numbers():
+    assert multiply(2, 3, 4) == 24
+
+
 def test_divide():
     assert divide(6, 3) == 2
     assert divide(-6, 3) == -2
