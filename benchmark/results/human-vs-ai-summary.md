@@ -16,6 +16,8 @@
 - AI review 원문과 verdict도 수정하지 않았다.
 - Expected verdict는 결과에 맞춰 사후 변경하지 않았다.
 - Case branch / commit / PR은 변경하지 않았다.
+- **Human + AI condition의 수치는 이 문서에 존재하지 않으며, 생성하지 않았다.**
+  Human + AI는 planned, not completed 상태다 (마지막 절 참고).
 
 > 이 문서의 모든 수치는 **이 8개 고정 benchmark case 안에서의 결과**이며,
 > 일반적인 code review 성능을 의미하지 않는다.
@@ -444,6 +446,14 @@ AI의 편향이 판단 보류 사안을 차단하는 방향으로 나타났다.
 - **Human review 파일에 test result와 human intervention count가 기록되지 않았다.**
   Human이 `python -m pytest -q`를 실행했는지 여부를 확인할 수 없어,
   pytest 결과가 판단에 어떻게 기여했는지 분석할 수 없다.
+- **task specification 자체의 품질이 통제 변수로 관리되지 않았다.**
+  case 유형과 난이도는 pair 단위로 맞추었으나, 요구사항이 판단 기준(하위 호환 허용 범위,
+  인자·입력 경계 정책, 반환 타입·정밀도 계약, 입력 검증 범위)을 어디까지 고정하는지는
+  case마다 달랐다. 이 축이 통제되지 않으면 verdict 차이의 일부가 condition 차이인지
+  요구사항 명확성 차이인지 분리되지 않는다. (Additional Observations 1 참고)
+- **finding 개수는 사전에 정의·고정된 지표가 아니다.** finding의 단위와 severity 기준이
+  condition별로 다르게 기록되었으므로, 이 문서의 finding 수치는 qualitative observation이며
+  정량 결론의 근거로 사용하지 않는다.
 - **Expected verdict는 실험 설계자가 사전에 정의한 값이다.** 특히
   HUMAN_REVIEW / REQUEST_CHANGES 경계는 설계자의 판단이며 유일한 정답이 아니다.
   CASE-06의 AI mismatch는 이 경계 정의와 관련되어 있고, benchmark 설계 시점에
@@ -457,14 +467,90 @@ AI의 편향이 판단 보류 사안을 차단하는 방향으로 나타났다.
 
 ---
 
-## Next Step (미수행)
+## Additional Observations
+
+비교 분석 이후, 실험 수행 과정에서 확인된 observation을 추가로 기록한다.
+아래 내용은 위의 verdict 집계와 alignment 수치를 변경하지 않는다.
+
+### 1. Requirement / Task Specification Quality
+
+Human Only를 실제로 수행하는 과정에서, 일부 task의 요구사항이
+무엇이 defect이고 무엇이 design decision인지 판단하기에 충분히 상세하지 않다는 점이 확인되었다.
+
+- **Code review 품질은 reviewer의 능력만이 아니라 요구사항의 명확성에도 크게 의존한다.**
+- 요구사항이 불충분하면 **defect와 design decision의 경계가 흔들린다.**
+  "명시된 요구사항 위반이므로 고쳐야 한다"와 "명시되지 않았으므로 작성자의 선택이다"가
+  동시에 성립하는 구간이 생긴다.
+- 그 결과 **Human과 AI가 서로 다른 가정을 사용하게 된다.**
+  이 benchmark에서 verdict가 갈린 CASE-04와 CASE-08이 그 성격에 해당한다.
+  두 case 모두 "요청받은 계산이 올바른가"라는 축에서는 판단이 일치했고,
+  차이는 **명시되지 않은 계약을 어디까지 요구사항으로 볼 것인가**에서 발생했다.
+  어느 한쪽이 규칙을 위반한 것이 아니라, 판단 기준이 문서로 고정되어 있지 않았다.
+- **API compatibility / edge-case policy / 반환 계약이 명시되지 않으면 판단 편차가 커진다.**
+  이번 benchmark에서 실제로 비어 있던 항목: 기존 호출자와의 하위 호환 허용 범위,
+  인자 개수 경계(0개·1개) 정책, 반환 타입과 정밀도 계약, 입력 검증 복제 범위.
+- **따라서 향후 benchmark에서는 task specification quality도 통제 변수가 되어야 한다.**
+  이번 benchmark에서는 case 유형과 난이도만 pair 단위로 맞추었고,
+  "요구사항이 판단 기준을 어디까지 고정하는가"는 case마다 달랐다.
+
+### 2. Human Reviewer의 현실적 한계 (이 benchmark 범위 한정)
+
+- 사람은 실제 PR 리뷰처럼 **비교적 빠르고 간결하게 판단했다** (8건 총 약 0.5KB).
+- 사람이 모든 구현 영역이나 edge case에 대한 **전문지식을 항상 가지고 있는 것은 아니다.**
+- 사람이 처음부터 모든 diff·test·contract·edge case를 깊게 검증하는 것은 **비용이 크다.**
+- **AI는 상세 탐색과 추가 검증에 강점을 보였다** — 격리 트리 pytest 실행,
+  경계값 직접 호출, 가드 제거 mutation 검증, 반환 객체 identity 확인, `git ls-tree`/`git grep`.
+
+단, **이를 Human의 일반적 열등함으로 일반화하지 않는다.** 함께 읽어야 할 사실:
+
+- Human은 CASE-06에서 판단 보류가 필요한 사안을 실제로 보류해 사전 정의된 경로와 일치했다.
+- Human은 CASE-03, CASE-05에서 한두 줄 메모로 사전 정의된 verdict에 도달했다.
+- Human review에 verification 과정이 기록되지 않았으므로
+  "기록되지 않은 것"과 "발견하지 못한 것"을 구분할 수 없다.
+
+### 3. AI Reviewer의 한계
+
+- **AI는 더 많은 finding을 생성했지만, 모든 finding이 merge-blocking인 것은 아니다.**
+  AI 자신도 상당수를 low / informational / non-blocking으로 분류했고,
+  CASE-01·CASE-02에서는 low severity 항목을 발견하고도 `APPROVE`를 유지했다.
+  이 문서의 finding 개수는 사전에 정의·고정된 지표가 아니므로
+  qualitative observation으로만 다루며, 정량 결론의 근거로 사용하지 않는다.
+- **CASE-06에서 사전 정의된 `HUMAN_REVIEW`보다 더 보수적인 `REQUEST_CHANGES`를 선택했다.**
+  API 계약 변경 자체는 사람이 결정할 사안으로 분리했으나,
+  같은 diff의 별도 test-quality 결함을 우선해 blocking으로 올렸다.
+- **프로젝트 맥락, API 변경 허용 여부, scope, business requirement는
+  AI가 단독으로 확정하기 어려운 영역이다.** 호출자·릴리스 일정·마이그레이션 비용은
+  저장소 안에 없다. AI는 "이 결정이 필요하다"까지 도달했으나
+  "이 결정을 이렇게 한다"는 저장소 밖의 정보를 요구한다.
+
+---
+
+## Human + AI condition: planned, not completed
 
 이 문서는 **Human Only vs AI Only 비교까지만** 다룬다.
 
-Human + AI condition의 최종 verdict는 아직 생성하지 않았다.
-Human + AI는 Human Only 결과가 고정된 이후, 사람이 AI review를 읽고
-자신의 판단을 유지하거나 수정하는 별도 단계로 진행할 예정이다.
+Human + AI condition은 원래 실험 계획에 포함되어 있었으나,
+**quantitative review를 수행하지 않고 종료했다.**
 
-- `benchmark/reviews/human-ai/*` 는 이 문서 작성 시점에 비어 있다.
-- 이 문서의 Human Only / AI Only 수치는 이후 Human + AI 결과가 추가되어도
-  변경하지 않는다.
+- `benchmark/reviews/human-ai/`에 case별 결과 파일은 존재하지 않는다
+  (기록: `benchmark/reviews/human-ai/ABORTED.md`).
+- **Human + AI의 alignment, verdict 분포, finding 수치는 이 문서에 없으며 생성하지 않았다.**
+
+중단 사유:
+
+1. **Learning effect** — Human Only와 AI Only를 CASE-01~08 전체에 대해 먼저 수행한 뒤
+   동일 CASE를 다시 검토하면, reviewer가 이미 그 diff와 자신의 이전 판단을 아는 상태에서
+   review하게 된다. 그 결과는 condition의 효과와 이전 노출의 효과가 섞인다.
+2. **동일 CASE 재노출로 인한 비독립성** — 같은 CASE를 세 번째로 검토하는 것은
+   앞의 두 condition과 독립적인 비교 조건으로 보기 어렵다.
+3. **task specification의 불충분함 확인** — 위 Additional Observations 1의 내용이
+   실험 수행 중 확인되었다. 판단 기준이 문서로 고정되지 않은 상태에서
+   세 번째 condition의 수치를 산출해도 condition 간 차이로 해석하기 어렵다.
+
+따라서 Human + AI는 quantitative result가 아니라
+**practical recommendation으로만 제시**한다
+(`AI First Review → Human Validation → Human Final Merge Decision`,
+상세: `benchmark/results/final-conclusion.md`).
+이는 Human + AI condition의 정량적 우월성이 입증되었다는 뜻이 아니다.
+
+이 문서의 Human Only / AI Only 수치는 이후에도 변경하지 않는다.
